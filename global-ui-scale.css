@@ -257,3 +257,9 @@ body:has(.stp-nav) svg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Consistent headline casing for static and dynamically rendered dashboard titles. */
+body :is(h1, h2, h3, h4, h5, h6, .panelhead > b, .panel-head > b,
+  .panel-title, .section-title, .card-title, .page-title) {
+  text-transform: capitalize;
+}
