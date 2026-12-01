@@ -1,0 +1,259 @@
+/* GlobalXperts interface scale and accessibility layer.
+   Loaded last on each page so shared sizing stays consistent across the suite. */
+:root {
+  --gx-font-body: clamp(1rem, 0.92rem + 0.18vw, 1.125rem);
+  --gx-font-secondary: clamp(.875rem, .82rem + .12vw, 1rem);
+  --gx-font-caption: clamp(.8125rem, .78rem + .1vw, .9375rem);
+  --gx-control-height: 2.75rem;
+  --gx-space-1: .5rem;
+  --gx-space-2: .75rem;
+  --gx-space-3: 1rem;
+  --gx-space-4: 1.25rem;
+  --gx-space-5: 1.5rem;
+  --gx-space-6: 2rem;
+  --gx-radius: 1rem;
+  --gx-muted-accessible: #526a79;
+  font-size: 100%;
+}
+
+html { min-width: 320px; text-size-adjust: 100%; }
+body { font-size: var(--gx-font-body); line-height: 1.55; --muted: var(--gx-muted-accessible); }
+body.dark { --muted: #a9bec8; }
+button, input, select, textarea { font: inherit; }
+button, [role="button"], select, input, textarea, summary, a { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #087fa8; outline-offset: 3px; }
+body.dark :focus-visible { outline-color: #62d2eb; }
+
+/* Shared readable text scale. Explicit classes also cover dynamically rendered UI. */
+h1 { font-size: clamp(1.875rem, 1.45rem + 1.2vw, 2.5rem); line-height: 1.15; }
+h2 { font-size: clamp(1.75rem, 1.38rem + .9vw, 2rem); line-height: 1.2; }
+h3 { font-size: clamp(1.25rem, 1.12rem + .4vw, 1.5rem); line-height: 1.3; }
+h4 { font-size: clamp(1.0625rem, 1rem + .18vw, 1.1875rem); line-height: 1.35; }
+body :is(p, li, td, th, label, .description, .desc, .note, .disclaimer, .metric,
+  .panel-head p, .page-heading p, .topbar-title p, .plant-identity small,
+  .plant-card small, .side-foot small, .alarm-row, .timeline-row, .event-row) {
+  font-size: var(--gx-font-secondary);
+  line-height: 1.55;
+}
+body :is(small, time, .eyebrow, .kicker, .side-label, .side-foot span,
+  .status-chip, .state-chip, .severity, .packml-code, .product-chip,
+  .map-legend, .timeline-legend, .timeline-live-state, .timeline-machine-stats,
+  .plant-controls label, .id, .pill, .footer, .console-top, .console-data) {
+  font-size: var(--gx-font-caption);
+  line-height: 1.4;
+}
+
+/* Controls and navigation: keep targets comfortable at every viewport. */
+body :is(button, select, input, textarea, .nav-btn, .nav-link, .tab, .tab-button,
+  .icon-btn, .alarm-pill, .secondary-btn, .mini-btn, .state-btn, .range-btn,
+  .action-btn, .gx-state-btn, .gx-ack-btn, #closeDialog) {
+  min-height: var(--gx-control-height);
+  font-size: var(--gx-font-secondary);
+}
+body :is(input, select, textarea) { padding: .65rem .8rem; }
+body :is(.icon-btn svg, .nav-btn svg, .metric-icon svg, .kpi-icon svg, .page-icon svg) {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+body .nav-icon { width: 1.75rem; height: 1.75rem; font-size: 1.2rem; }
+body .page-icon { width: 3.25rem; height: 3.25rem; font-size: 1.5rem; }
+body .metric-icon { width: 3rem; height: 3rem; font-size: 1.25rem; }
+body .kpi-icon { width: 2.75rem; height: 2.75rem; }
+
+/* Suite landing page */
+.topbar { min-height: 5.25rem; height: auto; padding-block: 1rem; }
+.gx-brand img { width: clamp(11rem, 15vw, 14rem); }
+.platform-lockup img { width: clamp(10rem, 13vw, 13rem); }
+main:not(.stp-main) { max-width: 110rem; }
+.hero { min-height: 26rem; padding: clamp(2.5rem, 5vw, 5rem); gap: clamp(2rem, 5vw, 4.5rem); }
+.hero h1 { font-size: clamp(2.5rem, 3vw + 1.4rem, 4rem); line-height: 1.08; }
+.hero-copy > p, .section-heading > p, .card-content > p { font-size: clamp(1rem, .94rem + .15vw, 1.125rem); line-height: 1.65; }
+.eyebrow { font-size: .875rem; }
+.hero-status span { padding: .7rem 1rem; font-size: .875rem; }
+.hero-console { padding: 1.25rem; }
+.console-top, .console-data div { font-size: .875rem; }
+.console-data b { font-size: .875rem; }
+.pulse-ring { width: 9rem; height: 9rem; flex: 0 0 9rem; }
+.pulse-ring span { font-size: 3.5rem; }
+.pulse-ring small { font-size: .75rem; }
+.selector { padding-top: 3.5rem; }
+.section-heading h2 { font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); }
+.dashboard-grid { gap: clamp(1.25rem, 2vw, 2rem); }
+.card-visual { height: clamp(15rem, 21vw, 20rem); }
+.card-content { padding: clamp(1.5rem, 2vw, 2rem); }
+.card-kicker > span { font-size: .8125rem; }
+.card-kicker b { font-size: .8125rem; padding: .5rem .75rem; }
+.card-content h3 { font-size: 1.5rem; }
+.card-content li { padding: .75rem; font-size: .9375rem; }
+.launch-button { min-height: 2.875rem; padding: .75rem 1rem; font-size: 1rem; }
+.launch-button span { font-size: .8125rem; }
+.suite-home-link { min-height: 2.75rem; padding: .65rem 1rem; font-size: .875rem; }
+body .side-foot small { color: #a8cad9; }
+footer { font-size: .875rem; }
+
+/* Beverage HMI */
+.app-shell { grid-template-columns: clamp(15rem, 18vw, 18rem) minmax(0, 1fr); }
+.sidebar { padding: 1.5rem 1rem; }
+.nav-list { gap: .5rem; }
+.nav-btn { grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; padding-inline: .75rem; font-size: 1rem; line-height: 1.25; }
+.nav-icon { font-size: 1.2rem; }
+.content { padding: clamp(1.25rem, 1.6vw, 2rem) clamp(1.25rem, 2vw, 2rem) 3rem; }
+.plant-bar { padding: 1rem 1.125rem; gap: 1rem; margin-bottom: 1.25rem; }
+.plant-identity strong { font-size: 1rem; }
+.plant-controls { gap: .75rem; }
+.plant-controls label { gap: .4rem; font-size: .8125rem; }
+.plant-controls select, .scenario-select { min-width: 10rem; min-height: var(--gx-control-height); height: auto; font-size: .9375rem; }
+.page-heading { margin-bottom: 1.25rem; gap: 1.25rem; }
+.page-heading h2 { font-size: clamp(1.875rem, 1.5rem + .7vw, 2rem); }
+.page-heading p { font-size: 1rem; line-height: 1.6; }
+.panel-head h3, .panel-head h4 { font-size: 1.125rem; }
+.panel-head p { font-size: .9375rem; }
+.panel-pad, .line-panel, .map-panel, .plant-directory { padding: clamp(1rem, 1.5vw, 1.5rem); }
+.kpi-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: .75rem; margin-bottom: 1rem; }
+.kpi { min-width: 0; padding: 1rem; }
+.kpi span { font-size: .8125rem; line-height: 1.4; }
+.kpi strong { font-size: clamp(1.75rem, 1.5rem + .5vw, 2.25rem); line-height: 1.2; overflow-wrap: anywhere; white-space: normal; }
+.kpi small { font-size: .8125rem; line-height: 1.45; }
+.plant-card { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .75rem; padding: .75rem; }
+.plant-card strong { font-size: .9375rem; }
+.plant-card small { font-size: .8125rem; }
+.plant-rank { width: 2rem; height: 2rem; font-size: .8125rem; }
+.status-chip, .state-chip, .severity, .packml-code, .product-chip { padding: .4rem .6rem; font-size: .75rem; }
+.overview-layout, .network-grid, .quality-layout, .trend-layout, .alarms-layout,
+.cost-grid, .power-layout { gap: 1rem; }
+.line-flow { gap: .75rem; }
+.line-node .machine-asset { height: 7rem; }
+.machine-visual .machine-asset { height: 11rem; }
+.timeline-row { min-height: 3.75rem; }
+.timeline-segment { height: 1.5rem; border-radius: .25rem; }
+.timeline-track { gap: .2rem; }
+.timeline-legend { gap: .75rem; margin-top: .75rem; padding-top: .75rem; }
+.machine-card-status { width: .875rem; height: .875rem; }
+.reject-summary { gap: .75rem; }
+.reject-summary > div { padding: 1rem; }
+.reject-summary span, .reject-row small { font-size: .8125rem; }
+.reject-summary strong { font-size: 1.25rem; }
+.reject-row { font-size: .9375rem; }
+.chart, canvas, .chart-wrap, .trend-chart, .timeline-chart { max-width: 100%; }
+
+/* STP process HMI */
+body:has(.stp-nav) { font-size: var(--gx-font-body); }
+body:has(.stp-nav) > header { min-height: 5rem; padding: .9rem clamp(1rem, 2vw, 2rem); }
+body:has(.stp-nav) > header h1 { font-size: clamp(1.75rem, 1.45rem + .7vw, 2rem); line-height: 1.2; }
+body:has(.stp-nav) > header p, body:has(.stp-nav) .sub { font-size: .9375rem; line-height: 1.5; }
+body:has(.stp-nav) main { max-width: 120rem; width: 100%; padding: clamp(1rem, 1.6vw, 1.75rem); gap: 1.25rem; }
+body:has(.stp-nav) .stp-nav { padding: 1rem; }
+body:has(.stp-nav) .nav-btn { min-height: 2.875rem; grid-template-columns: 2rem minmax(0, 1fr); font-size: .9375rem; }
+body:has(.stp-nav) .nav-icon { width: 1.5rem; height: 1.5rem; }
+body:has(.stp-nav) .page-stack { min-width: 0; padding: clamp(1rem, 1.6vw, 1.75rem); }
+body:has(.stp-nav) .page-heading { margin-bottom: 1.25rem; }
+body:has(.stp-nav) .page-heading h2, body:has(.stp-nav) .topline h2 { font-size: clamp(1.875rem, 1.5rem + .7vw, 2rem); line-height: 1.2; }
+body:has(.stp-nav) .page-heading p { font-size: 1rem; line-height: 1.6; }
+body:has(.stp-nav) .panelhead { padding: 1rem 1.25rem; gap: .75rem; }
+body:has(.stp-nav) .panelhead b { font-size: 1.125rem; }
+body:has(.stp-nav) .legend { gap: .875rem; font-size: .875rem; }
+body:has(.stp-nav) .kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .875rem; }
+body:has(.stp-nav) .kpi { padding: 1rem; }
+body:has(.stp-nav) .kpi span { font-size: .8125rem; }
+body:has(.stp-nav) .kpi strong { font-size: clamp(1.75rem, 1.5rem + .5vw, 2.25rem); line-height: 1.2; letter-spacing: -.03em; white-space: normal; overflow-wrap: anywhere; }
+body:has(.stp-nav) .kpi small { font-size: .8125rem; }
+body:has(.stp-nav) .layout { grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: 1.125rem; }
+body:has(.stp-nav) .side, body:has(.stp-nav) .mini { padding: 1.25rem; }
+body:has(.stp-nav) .side h3 { font-size: 1.25rem; }
+body:has(.stp-nav) .id, body:has(.stp-nav) .pill { font-size: .8125rem; }
+body:has(.stp-nav) .desc, body:has(.stp-nav) .note { font-size: .9375rem; line-height: 1.6; }
+body:has(.stp-nav) .metric { padding: .8rem 0; font-size: .9375rem; }
+body:has(.stp-nav) .metric strong { font-size: 1rem; }
+body:has(.stp-nav) .mini h4 { font-size: 1.0625rem; }
+body:has(.stp-nav) .alarm { font-size: .9375rem; padding: .75rem 0; }
+body:has(.stp-nav) .status { font-size: .875rem; padding: .65rem .85rem; }
+body:has(.stp-nav) .stage-title { font-size: 16px; }
+body:has(.stp-nav) .stage-tag, body:has(.stp-nav) .svg-reading { font-size: 13px; }
+body:has(.stp-nav) .flow-direction { font-size: 11px; }
+body:has(.stp-nav) .drawing { width: 100%; min-width: 1020px; height: auto; }
+body:has(.stp-nav) .scroll { max-width: 100%; overflow-x: auto; }
+body:has(.stp-nav) .trend { min-height: 7rem; height: auto; }
+body:has(.stp-nav) .bottom { gap: .875rem; }
+body:has(.stp-nav) button { min-height: 2.75rem; padding: .55rem .85rem; font-size: .9375rem; }
+body:has(.stp-nav) .feature-card, body:has(.stp-nav) .stat-card,
+body:has(.stp-nav) .energy-panel, body:has(.stp-nav) .alarm-shell > article,
+body:has(.stp-nav) .gx-equipment-card { padding: clamp(1rem, 1.3vw, 1.5rem); }
+body:has(.stp-nav) .metric-value { font-size: clamp(2rem, 1.75rem + .8vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+body:has(.stp-nav) .gx-equipment-stage, body:has(.stp-nav) .gx-overview .gx-equipment-stage { min-height: clamp(13rem, 18vw, 17rem); }
+body:has(.stp-nav) .gx-equipment-heading h3 { font-size: 1.125rem; }
+body:has(.stp-nav) .gx-equipment-heading p, body:has(.stp-nav) .gx-equipment-summary { font-size: .875rem; line-height: 1.5; }
+body:has(.stp-nav) .gx-equipment-id { font-size: .8125rem; }
+body:has(.stp-nav) .gx-equipment-name { font-size: 1rem; }
+body:has(.stp-nav) .gx-state-chip, body:has(.stp-nav) .gx-alarm-severity { font-size: .8125rem; padding: .4rem .65rem; }
+body:has(.stp-nav) .gx-state-btn, body:has(.stp-nav) .gx-ack-btn { min-height: 2.75rem; font-size: .875rem; }
+body:has(.stp-nav) .gx-alarm-copy strong { font-size: 1rem; }
+body:has(.stp-nav) .gx-alarm-copy small { font-size: .875rem; line-height: 1.5; }
+body:has(.stp-nav) svg { max-width: 100%; }
+
+/* Reflow: keep text and controls visible and let dense views scroll vertically. */
+@media (min-width: 1800px) {
+  .content { max-width: 180rem; margin-inline: auto; }
+  .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+  body:has(.stp-nav) .layout { grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem); }
+}
+@media (max-width: 1180px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: relative; top: auto; height: auto; padding: .75rem; }
+  .side-label, .side-foot { display: none; }
+  .nav-list { display: flex; overflow-x: auto; padding-bottom: .25rem; }
+  .nav-btn { min-width: max-content; }
+  .overview-layout, .network-grid, .quality-layout, .trend-layout, .alarms-layout,
+  .cost-grid, .power-layout { grid-template-columns: minmax(0, 1fr); }
+  body:has(.stp-nav) main { display: block; }
+  body:has(.stp-nav) .stp-nav { position: sticky; top: 0; z-index: 25; width: 100%; height: auto; overflow-x: auto; padding: .5rem; }
+  body:has(.stp-nav) .nav-list { display: flex; width: max-content; gap: .4rem; }
+  body:has(.stp-nav) .nav-btn { width: auto; min-width: max-content; padding: 0 .75rem; }
+  body:has(.stp-nav) .nav-btn span:last-child { display: inline; }
+  body:has(.stp-nav) .page-stack { padding: 1rem 0; }
+  body:has(.stp-nav) .layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .topbar { align-items: flex-start; gap: .75rem; }
+  .platform-lockup img { width: 8rem; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-console { max-width: 100%; }
+  .console-screen { flex-wrap: wrap; }
+  .content { padding: .875rem; }
+  .plant-bar { align-items: stretch; flex-direction: column; }
+  .plant-controls { align-items: stretch; flex-wrap: wrap; }
+  .plant-controls label { flex: 1 1 12rem; }
+  .plant-controls select { width: 100%; }
+  .page-heading, .panel-head { flex-direction: column; align-items: stretch; }
+  .machine-grid, .quality-side, .spec-grid { grid-template-columns: minmax(0, 1fr); }
+  .timeline-board { min-width: 0; }
+  .timeline-scale, .timeline-row { grid-template-columns: minmax(10rem, 38%) minmax(0, 1fr); }
+  .timeline-track { grid-template-columns: repeat(24, minmax(4px, 1fr)); }
+  .reject-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .reject-row > *:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  body:has(.stp-nav) .bottom { grid-template-columns: minmax(0, 1fr); }
+  body:has(.stp-nav) .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(.stp-nav) .section-grid.triple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(.stp-nav) .gx-equipment-grid, body:has(.stp-nav) .gx-overview .gx-equipment-grid,
+  body:has(.stp-nav) .gx-alarm-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(.stp-nav) .page-heading .title-row { align-items: flex-start; }
+  body:has(.stp-nav) .page-icon { width: 2.75rem; height: 2.75rem; }
+}
+@media (max-width: 520px) {
+  .topbar { flex-wrap: wrap; }
+  .hero { padding: 1.5rem; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .card-content ul { grid-template-columns: minmax(0, 1fr); }
+  .card-kicker { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  footer { flex-direction: column; }
+  .timeline-scale, .timeline-row { grid-template-columns: minmax(8rem, 42%) minmax(0, 1fr); }
+  body:has(.stp-nav) .kpis, body:has(.stp-nav) .section-grid.triple,
+  body:has(.stp-nav) .gx-equipment-grid, body:has(.stp-nav) .gx-overview .gx-equipment-grid,
+  body:has(.stp-nav) .gx-alarm-summary { grid-template-columns: minmax(0, 1fr); }
+  body:has(.stp-nav) .controls { width: 100%; }
+  body:has(.stp-nav) .controls > * { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
