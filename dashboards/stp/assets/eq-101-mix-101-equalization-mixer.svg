@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="eqTitle eqDesc" data-state="on" data-theme="light">
+  <title id="eqTitle">EQ-101 equalization basin with MIX-101 shaft mixer</title>
+  <desc id="eqDesc">Equalization basin with a top-entry motor and gearbox, fixed vertical shaft, rotating hydrofoil impeller, dynamic liquid level, inlet and outlet flow, suspended solids and on, off, warning and error states.</desc>
+  <style>
+    svg {
+      --ink: #0b2038;
+      --muted: #64748b;
+      --line: #9fb5c8;
+      --panel: #f8fbfd;
+      --steel: #dbe7ee;
+      --steel-hi: #ffffff;
+      --water: #b9e5f3;
+      --water-deep: #43a9ce;
+      --pipe: #227ca8;
+      --on: #0d9b68;
+      --off: #6b7f92;
+      --warning: #d18a00;
+      --error: #d43c47;
+      --state: var(--on);
+      color: var(--ink);
+      background: transparent;
+    }
+    svg[data-theme="dark"] {
+      --ink: #e8f2fa;
+      --muted: #9fb2c3;
+      --line: #537087;
+      --panel: #14283a;
+      --steel: #274257;
+      --steel-hi: #3b5a70;
+      --water: #164e68;
+      --water-deep: #37a6ca;
+      --pipe: #61c6ea;
+    }
+    svg[data-state="off"] { --state: var(--off); }
+    svg[data-state="warning"] { --state: var(--warning); }
+    svg[data-state="error"] { --state: var(--error); }
+    .outline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .fine { fill: none; stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .steel { fill: var(--steel); stroke: var(--ink); stroke-width: 2.5; }
+    .steel-highlight { fill: var(--steel-hi); stroke: var(--ink); stroke-width: 2.5; }
+    .state-fill { fill: var(--state); }
+    .state-stroke { stroke: var(--state); }
+    .label { font: 700 16px Arial, sans-serif; fill: var(--ink); letter-spacing: .05em; }
+    .sub { font: 600 11px Arial, sans-serif; fill: var(--muted); letter-spacing: .12em; }
+    .metric { font: 800 17px Arial, sans-serif; fill: var(--ink); }
+    .status-text { font: 800 11px Arial, sans-serif; fill: #fff; letter-spacing: .08em; }
+    .flow { fill: none; stroke: var(--water-deep); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 7 10; animation: eqFlow 1.2s linear infinite; }
+    .surface { fill: none; stroke: var(--water-deep); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 7; animation: surfaceMove 2s linear infinite; }
+    .impeller { animation: impellerSpin 1.8s linear infinite; transform-origin: 0 0; }
+    .shaft-coupling { animation: couplingSpin 1.8s linear infinite; transform-origin: 0 0; }
+    .eddy-a { animation: eddyTurn 3.2s linear infinite; transform-origin: 0 0; }
+    .eddy-b { animation: eddyTurn 3.8s linear infinite reverse; transform-origin: 0 0; }
+    .particle { animation: particleDrift 3.8s ease-in-out infinite alternate; }
+    .particle:nth-child(2n) { animation-delay: -1.4s; }
+    .particle:nth-child(3n) { animation-delay: -2.6s; }
+    .warning-mark, .error-mark { display: none; }
+    [data-state="warning"] .warning-mark { display: block; }
+    [data-state="error"] .error-mark { display: block; }
+    [data-state="off"] .motion,
+    [data-state="off"] .flow,
+    [data-state="error"] .motion,
+    [data-state="error"] .flow { animation-play-state: paused; }
+    [data-state="off"] .flow { opacity: .35; }
+    [data-state="error"] .flow { opacity: .2; }
+    [data-state="warning"] .impeller,
+    [data-state="warning"] .shaft-coupling { animation-duration: 3.8s; }
+    [data-state="warning"] .eddy-a,
+    [data-state="warning"] .eddy-b { animation-duration: 6s; }
+    .state-label { display: none; }
+    [data-state="on"] .state-label-on,
+    [data-state="off"] .state-label-off,
+    [data-state="warning"] .state-label-warning,
+    [data-state="error"] .state-label-error { display: inline; }
+    @keyframes impellerSpin { to { transform: rotate(360deg); } }
+    @keyframes couplingSpin { to { transform: rotate(360deg); } }
+    @keyframes eqFlow { to { stroke-dashoffset: -34; } }
+    @keyframes surfaceMove { to { stroke-dashoffset: -42; } }
+    @keyframes eddyTurn { to { transform: rotate(360deg); } }
+    @keyframes particleDrift { to { transform: translate(5px, -9px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .motion, .flow, .particle, .surface { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="eqWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--water)"/>
+      <stop offset="1" stop-color="var(--water-deep)" stop-opacity=".55"/>
+    </linearGradient>
+    <clipPath id="basinClip"><path d="M79 116H521V300H79Z"/></clipPath>
+    <filter id="eqShadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <g aria-label="equipment identification">
+    <text x="34" y="35" class="label">EQ-101 / MIX-101</text>
+    <text x="34" y="54" class="sub">EQUALIZATION &amp; MIXING</text>
+    <g transform="translate(464 23)">
+      <rect width="102" height="32" rx="16" class="state-fill"/>
+      <circle cx="17" cy="16" r="5" fill="#fff"/>
+      <text x="31" y="20" class="status-text state-label state-label-on">RUNNING</text>
+      <text x="31" y="20" class="status-text state-label state-label-off">STOPPED</text>
+      <text x="27" y="20" class="status-text state-label state-label-warning">ATTENTION</text>
+      <text x="31" y="20" class="status-text state-label state-label-error">FAULT</text>
+    </g>
+  </g>
+
+  <g aria-label="basin" filter="url(#eqShadow)">
+    <path d="M69 104V309H531V104" fill="var(--panel)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <rect id="eqLiquid" x="79" y="148" width="442" height="151" fill="url(#eqWater)"/>
+    <path id="eqSurface" d="M79 148H521" class="surface motion"/>
+    <path d="M69 309H531" class="outline"/>
+  </g>
+
+  <g aria-label="inlet and outlet process piping">
+    <path d="M21 134H82V158" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M518 169V189H579" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M25 134H75V154" class="flow"/>
+    <path d="M522 174V185H575" class="flow"/>
+    <path d="M45 127l12 7-12 7M555 178l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="22" y="117" class="sub">INLET</text>
+    <text x="523" y="211" class="sub">OUTLET</text>
+  </g>
+
+  <g aria-label="top entry mixer drive" class="fixed">
+    <path d="M247 99H353" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="267" y="45" width="66" height="38" rx="7" class="steel-highlight"/>
+    <path d="M278 55H322M278 64H322M278 73H322" class="fine"/>
+    <circle cx="326" cy="64" r="4" class="state-fill"/>
+    <path d="M283 83H317V103H283Z" class="steel"/>
+    <path d="M289 89H311" class="fine"/>
+    <path d="M300 103V246" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M300 104V244" class="state-stroke" stroke-width="2"/>
+    <g transform="translate(300 105)"><g class="shaft-coupling motion">
+      <circle r="10" class="steel-highlight"/>
+      <path d="M-7 0H7M0-7V7" class="state-stroke" fill="none" stroke-width="2.5"/>
+    </g></g>
+  </g>
+
+  <g clip-path="url(#basinClip)" aria-label="mixing zone">
+    <g transform="translate(300 247)"><g class="impeller motion">
+      <circle r="9" class="steel-highlight"/>
+      <path d="M-7-5C-48-26-78-18-91-1c29 8 56 9 86 2z" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M7 5C48 26 78 18 91 1c-29-8-56-9-86-2z" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/>
+    </g></g>
+    <g transform="translate(300 244)"><g class="eddy-a motion">
+      <path d="M-118 10c25-30 58-43 91-38M118-10c-25 30-58 43-91 38" fill="none" stroke="var(--water-deep)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 9"/>
+    </g></g>
+    <g transform="translate(300 245)"><g class="eddy-b motion">
+      <path d="M-74 47c28 18 60 20 89 7M74-47c-28-18-60-20-89-7" fill="none" stroke="var(--water-deep)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 9"/>
+    </g></g>
+    <g fill="#7f6244" opacity=".8">
+      <circle class="particle motion" cx="137" cy="201" r="3"/><circle class="particle motion" cx="180" cy="263" r="2.5"/>
+      <circle class="particle motion" cx="223" cy="185" r="2"/><circle class="particle motion" cx="252" cy="286" r="3"/>
+      <circle class="particle motion" cx="341" cy="184" r="2.5"/><circle class="particle motion" cx="376" cy="278" r="2"/>
+      <circle class="particle motion" cx="423" cy="213" r="3"/><circle class="particle motion" cx="474" cy="264" r="2.5"/>
+      <circle class="particle motion" cx="153" cy="285" r="2"/><circle class="particle motion" cx="451" cy="232" r="2"/>
+    </g>
+  </g>
+
+  <g transform="translate(88 166)" aria-label="dynamic basin level">
+    <rect width="82" height="49" rx="7" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <text x="10" y="17" class="sub">LEVEL</text>
+    <text id="levelLabel" x="10" y="39" class="metric">68%</text>
+  </g>
+
+  <g class="warning-mark" transform="translate(423 74)" aria-label="mixer attention">
+    <path d="M0 24L14 0l14 24z" fill="var(--warning)"/>
+    <path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M390 203c27-12 56-12 82 1" fill="none" stroke="var(--warning)" stroke-width="4" stroke-dasharray="7 7"/>
+  </g>
+  <g class="error-mark" transform="translate(423 72)" aria-label="mixer drive fault">
+    <circle cx="14" cy="14" r="14" fill="var(--error)"/>
+    <path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M287 48L329 80" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g aria-label="process direction">
+    <text x="68" y="339" class="sub">RETENTION 4.2 h</text>
+    <text x="237" y="339" class="sub">MIXER 72%</text>
+    <text x="420" y="339" class="sub">DO 0.4 mg/L</text>
+  </g>
+</svg>

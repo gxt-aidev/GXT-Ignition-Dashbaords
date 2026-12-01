@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/dashboards/beverage/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GlobalXperts beverage production HMI demonstration with multi-plant monitoring, Krones PET line assets, PackML states, OEE, quality, alarms, maintenance, cost and profit analytics.">
+  <title>GlobalXperts | Beverage Production HMI</title>
+  <link rel="icon" href="globalxperts-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=20261130-machines3">
+  <link rel="stylesheet" href="../../suite-link.css?v=20261127-suite1">
+  <link rel="stylesheet" href="role-operations.css?v=20261130-role9">
+</head>
+<body>
+  <a class="suite-home-link" href="../../index.html">Dashboard Suite</a>
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="eyebrow">GLOBALXPERTS / BEVERAGE OPERATIONS</span>
+      <div class="title-line">
+        <h1>India Beverage Production Network</h1>
+        <span id="headerMode" class="header-mode"><i></i> PLC simulation</span>
+      </div>
+      <p id="headerSubtitle">Select a plant to open its production line, quality, maintenance and management data.</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="user-view-switcher">Dashboard view<select id="roleSelect" aria-label="Select dashboard user view"><option value="manager">Plant Manager / Admin</option><option value="production">Production Head</option><option value="plant">Plant Head</option><option value="operator">Line Operator</option><option value="headOffice">Head Office</option></select></label>
+      <button id="headerAlarms" class="alarm-pill" type="button" aria-label="Open alarms"><strong>0</strong><span>active alarms</span></button>
+      <button id="pauseBtn" class="icon-btn" type="button">Pause</button>
+      <button id="themeBtn" class="icon-btn" type="button">Dark mode</button>
+      <img class="brand-logo" src="globalxperts-logo.png" alt="GlobalXperts logo">
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">BEVERAGE / OPERATIONS</div>
+      <nav class="nav-list" aria-label="Beverage dashboard sections">
+        <button class="nav-btn active" data-page="network" type="button"><span class="nav-icon">⌂</span><span>Plant Network</span></button>
+        <button class="nav-btn" data-page="overview" type="button"><span class="nav-icon">◫</span><span>Line Overview</span></button>
+        <button class="nav-btn" data-page="equipment" type="button"><span class="nav-icon">⚙</span><span>Equipment</span></button>
+        <button class="nav-btn" data-page="quality" type="button"><span class="nav-icon">◇</span><span>Quality & Traceability</span></button>
+        <button class="nav-btn" data-page="trends" type="button"><span class="nav-icon">⌁</span><span>Trends & OEE</span></button>
+        <button class="nav-btn" data-page="alarms" type="button"><span class="nav-icon">△</span><span>Alarms & Events</span></button>
+        <button class="nav-btn" data-page="maintenance" type="button"><span class="nav-icon">⌘</span><span>Asset Maintenance</span></button>
+        <button class="nav-btn" data-page="cost" type="button"><span class="nav-icon">₹</span><span>Cost & Profit</span></button>
+        <button class="nav-btn" data-page="workforce" type="button"><span class="nav-icon">♙</span><span>Operators & Reports</span></button>
+      </nav>
+      <div class="side-foot">
+        <span><i></i> IGNITION DEMO</span>
+        <small>Simulated PackML tags · training only</small>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="roleContextBar" class="role-context-bar" aria-live="polite"></section>
+      <section id="plantBar" class="plant-bar hidden" aria-label="Selected plant controls">
+        <div class="plant-identity">
+          <span id="plantDot" class="plant-dot"></span>
+          <div><strong id="plantName">Plant</strong><small id="plantMeta"></small></div>
+        </div>
+        <div class="plant-controls">
+          <label>Product / SKU<select id="productSelect" aria-label="Select beverage product"></select></label>
+          <label>Operating condition<select id="modeSelect" aria-label="Select operating condition">
+            <option value="normal">Normal production</option>
+            <option value="peak">Peak demand</option>
+            <option value="low">Low demand</option>
+            <option value="changeover">SKU changeover</option>
+            <option value="cip">CIP sanitation</option>
+          </select></label>
+          <button id="backToNetwork" class="secondary-btn" type="button">← Plant network</button>
+        </div>
+      </section>
+
+      <section id="page-network" class="page active">
+        <div class="page-heading network-heading">
+          <div><span class="kicker">INDIA OPERATIONS / MULTI-PLANT VIEW</span><h2>Production network</h2><p>Five representative beverage manufacturing hubs with intentionally simulated connectivity and production conditions.</p></div>
+          <span class="demo-chip"><i></i> 5 CITY PLANTS</span>
+        </div>
+        <div id="networkHost"></div>
+      </section>
+
+      <section id="page-overview" class="page"><div id="overviewHost"></div></section>
+      <section id="page-equipment" class="page"><div id="equipmentHost"></div></section>
+      <section id="page-quality" class="page"><div id="qualityHost"></div></section>
+      <section id="page-trends" class="page"><div id="trendsHost"></div></section>
+      <section id="page-alarms" class="page"><div id="alarmsHost"></div></section>
+      <section id="page-maintenance" class="page"><div id="maintenanceHost"></div></section>
+      <section id="page-cost" class="page"><div id="costHost"></div></section>
+      <section id="page-workforce" class="page"><div id="workforceHost"></div></section>
+    </main>
+  </div>
+
+  <div id="aiDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="aiDialogTitle">
+    <article class="dialog-card">
+      <header class="dialog-head"><div><span class="kicker">CONDITION-BASED RESPONSE</span><h3 id="aiDialogTitle">AI-suggested preventive measures</h3><p id="aiDialogSubtitle"></p></div><button id="closeDialog" type="button" aria-label="Close preventive measures">×</button></header>
+      <div id="aiDialogBody" class="dialog-body"></div>
+    </article>
+  </div>
+
+  <noscript>This dashboard requires JavaScript for its local simulation.</noscript>
+  <script src="app.js?v=20261130-machines3"></script>
+  <script src="role-operations.js?v=20261130-role9"></script>
+</body>
+</html>

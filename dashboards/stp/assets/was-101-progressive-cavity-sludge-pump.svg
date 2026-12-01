@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="wasTitle wasDesc" data-state="on" data-theme="light">
+  <title id="wasTitle">WAS-101 progressive-cavity waste activated sludge pump</title>
+  <desc id="wasDesc">Horizontal progressive-cavity sludge pump with flanged suction, cutaway elastomer stator, eccentric helical rotor, fixed-axis coupling, reduction gearbox, aligned electric motor and discharge riser.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--casing:#c6d8e4;--sludge:#766651;--sludge-flow:#a78354;--pipe:#6a7f89;--elastomer:#3f5e71;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--casing:#31536a;--sludge:#9a876b;--sludge-flow:#d0aa70;--pipe:#668797;--elastomer:#8fb2c5}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.steel{fill:var(--steel);stroke:var(--ink);stroke-width:2.5}.steel-hi{fill:var(--steel-hi);stroke:var(--ink);stroke-width:2.5}.state-fill{fill:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.11em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.06em}
+    .rotor-progress{animation:rotorProgress 1.55s linear infinite}.coupling{animation:couplingSpin 1.1s linear infinite;transform-origin:0 0}.sludge-line{fill:none;stroke:var(--sludge-flow);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 10;animation:sludgeRun 1s linear infinite}.torque-pulse{animation:torquePulse .85s ease-in-out infinite}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}[data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .sludge-line,[data-state="error"] .sludge-line{opacity:.18}[data-state="warning"] .rotor-progress{animation-duration:3.2s}[data-state="warning"] .coupling{animation-duration:2.7s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes rotorProgress{to{transform:translateX(40px)}}@keyframes couplingSpin{to{transform:rotate(360deg)}}@keyframes sludgeRun{to{stroke-dashoffset:-34}}@keyframes torquePulse{50%{opacity:.42}}
+    @media(prefers-reduced-motion:reduce){.motion,.sludge-line{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="wasCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-hi)"/><stop offset="1" stop-color="var(--casing)"/></linearGradient>
+    <filter id="wasShadow" x="-25%" y="-35%" width="150%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+    <clipPath id="statorWindow"><rect x="153" y="157" width="231" height="88" rx="42"/></clipPath>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">WAS-101</text><text x="34" y="54" class="sub">PROGRESSIVE-CAVITY SLUDGE PUMP</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="31" y="20" class="status-text state-label state-label-on">RUNNING</text><text x="31" y="20" class="status-text state-label state-label-off">STOPPED</text><text x="22" y="20" class="status-text state-label state-label-warning">HIGH TORQUE</text><text x="25" y="20" class="status-text state-label state-label-error">PUMP TRIP</text></g></g>
+  <g aria-label="pump telemetry"><g transform="translate(34 78)"><rect width="132" height="53" rx="8" class="panel"/><text x="12" y="19" class="sub">WAS FLOW</text><text id="wasFlowLabel" x="12" y="42" class="metric">21.8 m³/h</text></g><g transform="translate(174 78)"><rect width="122" height="53" rx="8" class="panel"/><text x="12" y="19" class="sub">DRIVE TORQUE</text><text id="torqueLabel" x="12" y="42" class="metric">64%</text></g><g transform="translate(304 78)"><rect width="118" height="53" rx="8" class="panel"/><text x="12" y="19" class="sub">DISCHARGE</text><text id="pressureLabel" x="12" y="42" class="metric">3.2 bar</text></g></g>
+  <g aria-label="base frame" filter="url(#wasShadow)"><path d="M90 285H574V308H90Z" fill="var(--casing)" stroke="var(--ink)" stroke-width="3"/><path d="M118 308v20M544 308v20" class="outline"/><path d="M104 328h29M530 328h29" class="outline"/></g>
+  <g aria-label="sludge piping">
+    <path d="M18 201H151" fill="none" stroke="var(--pipe)" stroke-width="18"/><path d="M24 201H146" class="sludge-line motion"/><path d="M53 193l13 8-13 8M112 193l13 8-13 8" fill="none" stroke="var(--sludge-flow)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M384 182V143H519V82" fill="none" stroke="var(--pipe)" stroke-width="18" stroke-linejoin="round"/><path d="M384 184V149H513V87" class="sludge-line motion"/><path d="M423 141l13 8-13 8M505 116l8-13 8 13" fill="none" stroke="var(--sludge-flow)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 183v36M29 183v36M140 177v48M151 177v48M502 82h34M502 92h34" class="outline"/>
+    <text x="19" y="172" class="sub">FROM WAS HOPPER</text><text x="442" y="70" class="sub">TO SLUDGE HANDLING</text>
+  </g>
+  <g aria-label="progressive cavity pump cutaway" filter="url(#wasShadow)">
+    <rect x="140" y="146" width="257" height="110" rx="54" fill="url(#wasCase)" stroke="var(--ink)" stroke-width="4"/>
+    <rect x="153" y="157" width="231" height="88" rx="42" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <g clip-path="url(#statorWindow)">
+      <rect x="150" y="154" width="238" height="94" fill="var(--sludge)" opacity=".18"/>
+      <path d="M153 178Q173 154 193 178T233 178T273 178T313 178T353 178T393 178" fill="none" stroke="var(--elastomer)" stroke-width="13" stroke-linecap="round" opacity=".78"/>
+      <path d="M153 224Q173 248 193 224T233 224T273 224T313 224T353 224T393 224" fill="none" stroke="var(--elastomer)" stroke-width="13" stroke-linecap="round" opacity=".78"/>
+      <g class="rotor-progress motion" aria-label="eccentric helical rotor projection"><path d="M100 201C110 177 130 177 140 201S170 225 180 201S210 177 220 201S250 225 260 201S290 177 300 201S330 225 340 201S370 177 380 201S410 225 420 201S450 177 460 201" fill="none" stroke="var(--state)" stroke-width="12" stroke-linecap="round"/><path d="M100 201C110 177 130 177 140 201S170 225 180 201S210 177 220 201S250 225 260 201S290 177 300 201S330 225 340 201S370 177 380 201S410 225 420 201S450 177 460 201" fill="none" stroke="var(--steel-hi)" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+    </g>
+    <path d="M165 161v80M372 161v80" class="fine"/><text x="196" y="275" class="sub">ELASTOMER STATOR + ECCENTRIC ROTOR</text>
+  </g>
+  <g aria-label="fixed-axis drive train">
+    <path d="M394 201H454" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+    <rect x="398" y="180" width="50" height="42" rx="8" fill="var(--casing)" stroke="var(--ink)" stroke-width="2.5"/>
+    <g transform="translate(423 201)"><g class="coupling motion"><circle r="11" class="steel-hi"/><path d="M0-8V8M-8 0H8" fill="none" stroke="var(--state)" stroke-width="3"/></g></g>
+    <path d="M446 166H490L510 181V222L490 237H446Z" fill="url(#wasCase)" stroke="var(--ink)" stroke-width="3"/><circle cx="465" cy="201" r="17" class="steel-hi"/><circle cx="465" cy="201" r="5" class="state-fill"/><text x="450" y="256" class="sub">GEAR</text>
+    <path d="M500 164H558L581 181V222L558 239H500Z" fill="url(#wasCase)" stroke="var(--ink)" stroke-width="3"/><path d="M513 173v57M527 168v67M541 168v67M555 173v57" class="fine"/><circle cx="571" cy="201" r="8" class="steel-hi"/><circle cx="571" cy="201" r="3" class="state-fill"/><path d="M515 239v46M556 239v46" class="outline"/><text x="522" y="256" class="sub">MOTOR</text>
+  </g>
+  <g class="warning-mark torque-pulse" transform="translate(425 143)" aria-label="high torque warning"><path d="M0 25L15 0l15 25z" fill="var(--warning)"/><path d="M15 7v10M15 21v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(367 127)" aria-label="discharge blockage"><circle cx="15" cy="15" r="15" fill="var(--error)"/><path d="M9 9l12 12M21 9L9 21" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M401 186l42 30M443 186l-42 30" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+  <g aria-label="operating metrics"><text x="112" y="348" class="sub">SPEED 58%</text><text x="267" y="348" class="sub">CURRENT 12.4 A</text><text x="441" y="348" class="sub">SOLIDS 0.9%</text></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" role="img" aria-labelledby="title desc">
+  <title id="title">Ignition</title>
+  <desc id="desc">Ignition-inspired orange industrial automation wordmark</desc>
+  <g transform="translate(4 7)">
+    <path fill="#f26a21" d="M34 0c7 14 3 24-5 33-7 8-10 16-4 25 4 6 11 9 18 7 10-2 17-11 16-22-1-9-7-16-11-23 17 9 27 24 25 41-2 18-17 31-36 31C17 92 1 76 1 56 1 35 18 19 34 0Z"/>
+    <path fill="#0c2239" d="M38 29c8 8 12 15 11 23-1 7-6 13-13 14-7 1-13-4-14-11-1-6 3-11 7-16 3-3 6-7 9-10Z"/>
+  </g>
+  <text x="90" y="60" fill="#0c2239" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="800" letter-spacing="1">IGNITION</text>
+  <text x="92" y="79" fill="#687b8c" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="3">INDUSTRIAL PLATFORM</text>
+</svg>

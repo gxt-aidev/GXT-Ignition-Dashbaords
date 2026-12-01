@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="blwTitle blwDesc" data-state="on" data-theme="light">
+  <title id="blwTitle">BLW-101 industrial Roots blower package</title>
+  <desc id="blwDesc">Direct-coupled positive-displacement Roots blower package with inlet filter silencer, cutaway counter-rotating tri-lobe rotors on fixed shafts, electric motor, discharge piping, pressure gauge, and operating states.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--casing:#c6d8e4;--pipe:#247ba7;--air:#44afd5;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--casing:#31536a;--pipe:#61c6ea;--air:#58c4e7}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.steel{fill:var(--steel);stroke:var(--ink);stroke-width:2.5}.steel-hi{fill:var(--steel-hi);stroke:var(--ink);stroke-width:2.5}.state-fill{fill:var(--state)}.state-stroke{stroke:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .rotor-a{animation:rotorA 2.2s linear infinite;transform-origin:0 0}.rotor-b{animation:rotorB 2.2s linear infinite;transform-origin:0 0}.coupling{animation:couplingSpin 1.1s linear infinite;transform-origin:0 0}.airflow{fill:none;stroke:var(--air);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 9;animation:airRun .8s linear infinite}.gauge-needle{animation:gaugePulse 2.4s ease-in-out infinite;transform-origin:0 0}.warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}
+    [data-state="off"] .motion,[data-state="off"] .airflow,[data-state="error"] .motion,[data-state="error"] .airflow{animation-play-state:paused}[data-state="off"] .airflow{opacity:.25}[data-state="error"] .airflow{opacity:.15}[data-state="warning"] .rotor-a,[data-state="warning"] .rotor-b{animation-duration:4.6s}[data-state="warning"] .coupling{animation-duration:2.3s}[data-state="warning"] .airflow{animation-duration:1.7s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes rotorA{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes rotorB{from{transform:rotate(60deg)}to{transform:rotate(-300deg)}}@keyframes couplingSpin{to{transform:rotate(360deg)}}@keyframes airRun{to{stroke-dashoffset:-30}}@keyframes gaugePulse{50%{transform:rotate(5deg)}}
+    @media(prefers-reduced-motion:reduce){.motion,.airflow{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="blowerCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-hi)"/><stop offset="1" stop-color="var(--casing)"/></linearGradient>
+    <filter id="blwShadow" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+    <clipPath id="rotorWindow"><rect x="218" y="133" width="164" height="124" rx="54"/></clipPath>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">BLW-101</text><text x="34" y="54" class="sub">POSITIVE-DISPLACEMENT ROOTS BLOWER</text><g transform="translate(456 23)"><rect width="110" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="31" y="20" class="status-text state-label state-label-on">RUNNING</text><text x="31" y="20" class="status-text state-label state-label-off">STOPPED</text><text x="26" y="20" class="status-text state-label state-label-warning">ATTENTION</text><text x="31" y="20" class="status-text state-label state-label-error">TRIPPED</text></g></g>
+  <g aria-label="package base" filter="url(#blwShadow)"><path d="M48 287H552V308H48Z" fill="var(--casing)" stroke="var(--ink)" stroke-width="3"/><path d="M73 308v17M522 308v17" class="outline"/><path d="M58 325H88M507 325H537" class="outline"/></g>
+  <g aria-label="inlet filter silencer">
+    <path d="M22 197H71" fill="none" stroke="var(--pipe)" stroke-width="12"/><path d="M24 197H68" class="airflow"/>
+    <rect x="70" y="155" width="79" height="84" rx="12" fill="url(#blowerCase)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M84 169H135M84 181H135M84 193H135M84 205H135M84 217H135" class="fine"/>
+    <path d="M149 197H219" fill="none" stroke="var(--pipe)" stroke-width="12"/><path d="M153 197H215" class="airflow"/>
+    <path d="M38 190l12 7-12 7M180 190l12 7-12 7" fill="none" stroke="var(--air)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="253" class="sub">INLET SILENCER</text>
+  </g>
+  <g aria-label="Roots blower casing">
+    <rect x="208" y="120" width="184" height="150" rx="62" fill="url(#blowerCase)" stroke="var(--ink)" stroke-width="4"/>
+    <rect x="218" y="133" width="164" height="124" rx="54" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="221" cy="148" r="4" class="steel-hi"/><circle cx="379" cy="148" r="4" class="steel-hi"/><circle cx="221" cy="242" r="4" class="steel-hi"/><circle cx="379" cy="242" r="4" class="steel-hi"/>
+    <g clip-path="url(#rotorWindow)">
+      <g transform="translate(271 195)"><g class="rotor-a motion"><path d="M0-34C16-35 23-18 11-8C26-12 38 0 32 16C26 31 9 34 0 19C-9 34-26 31-32 16C-38 0-26-12-11-8C-23-18-16-35 0-34Z" fill="var(--state)" stroke="var(--ink)" stroke-width="2.5"/><circle r="7" class="steel-hi"/></g></g>
+      <g transform="translate(329 195)"><g class="rotor-b motion"><path d="M0-34C16-35 23-18 11-8C26-12 38 0 32 16C26 31 9 34 0 19C-9 34-26 31-32 16C-38 0-26-12-11-8C-23-18-16-35 0-34Z" fill="var(--state)" stroke="var(--ink)" stroke-width="2.5"/><circle r="7" class="steel-hi"/></g></g>
+    </g>
+    <text x="254" y="283" class="sub">TRI-LOBE ELEMENT</text>
+  </g>
+  <g aria-label="direct coupling and electric motor">
+    <path d="M392 195H432" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="388" y="176" width="54" height="38" rx="8" fill="var(--casing)" stroke="var(--ink)" stroke-width="2.5"/>
+    <g transform="translate(415 195)"><g class="coupling motion"><circle r="10" class="steel-hi"/><path d="M0-7V7M-7 0H7" fill="none" stroke="var(--state)" stroke-width="3"/></g></g>
+    <path d="M442 160H523L544 177V222L523 239H442Z" fill="url(#blowerCase)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M456 169V230M469 166V233M482 166V233M495 166V233M508 169V230" class="fine"/>
+    <circle cx="537" cy="199" r="8" class="steel-hi"/><circle cx="537" cy="199" r="3" class="state-fill"/>
+    <path d="M455 239v48M525 239v48" class="outline"/><text x="466" y="257" class="sub">MOTOR</text>
+  </g>
+  <g aria-label="discharge piping and instrumentation">
+    <path d="M300 120V83H548" fill="none" stroke="var(--pipe)" stroke-width="12" stroke-linejoin="round"/><path d="M300 116V88H544" class="airflow"/>
+    <path d="M328 81l12 7-12 7M472 81l12 7-12 7" fill="none" stroke="var(--air)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M402 83V61" stroke="var(--ink)" stroke-width="4"/><circle cx="402" cy="47" r="18" class="steel-hi"/><path d="M390 55a16 16 0 0 1 24-14" class="fine"/><g transform="translate(402 47)"><g class="gauge-needle motion"><path d="M0 0L8-9" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><circle r="3" class="state-fill"/></g></g>
+    <path d="M502 72l17 11-17 11zM536 72l-17 11 17 11z" fill="var(--steel-hi)" stroke="var(--ink)" stroke-width="2"/>
+    <text x="473" y="112" class="sub">CHECK VALVE</text>
+  </g>
+  <g transform="translate(57 82)" aria-label="blower measurements"><rect width="145" height="49" rx="8" class="panel"/><text x="12" y="18" class="sub">DISCHARGE PRESSURE</text><text id="pressureLabel" x="12" y="40" class="metric">0.62 bar</text></g>
+  <g class="warning-mark" transform="translate(205 78)" aria-label="blower warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M444 150l7-8 7 8 7-8 7 8" fill="none" stroke="var(--warning)" stroke-width="3"/></g>
+  <g class="error-mark" transform="translate(206 77)" aria-label="blower trip"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M401 177L429 213" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+  <g aria-label="blower operating metrics"><text x="67" y="345" class="sub">FLOW 680 Nm³/h</text><text x="238" y="345" class="sub">SPEED 78%</text><text x="388" y="345" class="sub">MOTOR 31.4 A</text></g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="mmfTitle mmfDesc" data-state="on" data-mode="filter" data-theme="light">
+  <title id="mmfTitle">MMF-101 multimedia pressure filter</title>
+  <desc id="mmfDesc">Cutaway vertical pressure filter with actuated valves, inlet distributor, anthracite, sand and gravel media layers, underdrain collection, differential pressure instrumentation, filtration and backwash modes.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--water:#b9e5f3;--water-deep:#3da5cb;--anthracite:#425466;--sand:#c6a66d;--gravel:#8a745e;--pipe:#237ca7;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--water:#164e68;--water-deep:#42b5da;--anthracite:#6e8295;--sand:#b9985f;--gravel:#927963;--pipe:#61c6ea}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.state-fill{fill:var(--state)}.state-stroke{stroke:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .filter-only,.backwash-only{display:none}[data-mode="filter"] .filter-only{display:block}[data-mode="backwash"] .backwash-only{display:block}
+    .filter-flow{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 9;animation:filterDown 1s linear infinite}.backwash-flow{fill:none;stroke:var(--state);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 9;animation:backwashUp 1s linear infinite}.media-motion{animation:mediaExpand 2.1s ease-in-out infinite alternate;transform-origin:center bottom}.warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}
+    [data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .filter-flow,[data-state="error"] .filter-flow,[data-state="off"] .backwash-flow,[data-state="error"] .backwash-flow{opacity:.22}[data-state="warning"] .filter-flow{animation-duration:2s}
+    .state-label{display:none}[data-state="on"][data-mode="filter"] .state-label-filter,[data-state="on"][data-mode="backwash"] .state-label-backwash,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes filterDown{to{stroke-dashoffset:-32}}@keyframes backwashUp{to{stroke-dashoffset:32}}@keyframes mediaExpand{to{transform:translateY(-5px) scaleY(1.07)}}
+    @media(prefers-reduced-motion:reduce){.motion,.filter-flow,.backwash-flow{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="filterShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-hi)"/><stop offset="1" stop-color="var(--steel)"/></linearGradient>
+    <linearGradient id="filterWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water-deep)" stop-opacity=".55"/></linearGradient>
+    <clipPath id="filterInterior"><path d="M260 111Q320 73 380 111V271Q320 307 260 271Z"/></clipPath>
+    <filter id="mmfShadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">MMF-101</text><text x="34" y="54" class="sub">MULTIMEDIA PRESSURE FILTER</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="29" y="20" class="status-text state-label state-label-filter">FILTERING</text><text x="24" y="20" class="status-text state-label state-label-backwash">BACKWASH</text><text x="31" y="20" class="status-text state-label state-label-off">IDLE</text><text x="29" y="20" class="status-text state-label state-label-warning">HIGH ΔP</text><text x="23" y="20" class="status-text state-label state-label-error">VALVE FAULT</text></g></g>
+  <g aria-label="pressure vessel" filter="url(#mmfShadow)">
+    <path d="M246 106Q320 54 394 106V278Q320 326 246 278Z" fill="url(#filterShell)" stroke="var(--ink)" stroke-width="4"/>
+    <path d="M260 111Q320 73 380 111V271Q320 307 260 271Z" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <path d="M246 139H394M246 249H394" class="fine"/><path d="M275 301v25M365 301v25M260 326H290M350 326H380" class="outline"/>
+  </g>
+  <g clip-path="url(#filterInterior)" aria-label="filter media cutaway">
+    <rect x="260" y="111" width="120" height="57" fill="url(#filterWater)"/>
+    <g class="media-motion backwash-only motion"><rect x="260" y="168" width="120" height="39" fill="var(--anthracite)"/><g fill="var(--steel-hi)" opacity=".4"><circle cx="276" cy="178" r="2"/><circle cx="302" cy="188" r="2.5"/><circle cx="329" cy="177" r="2"/><circle cx="358" cy="190" r="2.5"/></g></g>
+    <g class="filter-only"><rect x="260" y="168" width="120" height="39" fill="var(--anthracite)"/></g>
+    <rect x="260" y="207" width="120" height="37" fill="var(--sand)"/><rect x="260" y="244" width="120" height="31" fill="var(--gravel)"/>
+    <path d="M268 165H372" stroke="var(--ink)" stroke-width="4"/><path d="M275 158V165M294 158V165M313 158V165M332 158V165M351 158V165M370 158V165" stroke="var(--water-deep)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M269 276H371" stroke="var(--ink)" stroke-width="5"/><path d="M280 267V276M300 267V276M320 267V276M340 267V276M360 267V276" stroke="var(--water-deep)" stroke-width="5" stroke-linecap="round"/>
+    <g class="filter-only motion"><path d="M281 119V262M320 119V262M359 119V262" class="filter-flow"/><path d="M274 145l7 12 7-12M313 188l7 12 7-12M352 229l7 12 7-12" fill="none" stroke="var(--water-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="backwash-only motion"><path d="M281 268V125M320 268V125M359 268V125" class="backwash-flow"/><path d="M274 235l7-12 7 12M313 196l7-12 7 12M352 151l7-12 7 12" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g aria-label="filtration process piping" class="filter-only">
+    <path d="M21 117H260" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M380 278H553V302H579" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/><path d="M24 117H250" class="filter-flow"/><path d="M389 278H548V298H575" class="filter-flow"/>
+    <text x="23" y="99" class="sub">FEED INLET</text><text x="449" y="325" class="sub">FILTERED OUTLET</text>
+  </g>
+  <g aria-label="backwash process piping" class="backwash-only">
+    <path d="M21 278H260" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M380 117H553V92H579" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/><path d="M24 278H250" class="backwash-flow"/><path d="M389 117H548V96H575" class="backwash-flow"/>
+    <text x="23" y="260" class="sub">BACKWASH INLET</text><text x="449" y="78" class="sub">WASTE OUTLET</text>
+  </g>
+  <g aria-label="actuated isolation valves">
+    <g transform="translate(128 117)"><path d="M-16-13L0 0l-16 13zM16-13L0 0l16 13z" fill="var(--steel-hi)" stroke="var(--ink)" stroke-width="2"/><path d="M0-13V-29" class="outline"/><rect x="-9" y="-42" width="18" height="14" rx="3" class="state-fill" stroke="var(--ink)" stroke-width="2"/></g>
+    <g transform="translate(481 278)"><path d="M-16-13L0 0l-16 13zM16-13L0 0l16 13z" fill="var(--steel-hi)" stroke="var(--ink)" stroke-width="2"/><path d="M0-13V-29" class="outline"/><rect x="-9" y="-42" width="18" height="14" rx="3" class="state-fill" stroke="var(--ink)" stroke-width="2"/></g>
+  </g>
+  <g aria-label="differential pressure telemetry">
+    <path d="M405 134H429V220H405" class="fine"/><path d="M429 177H449" class="fine"/>
+    <rect x="449" y="146" width="119" height="62" rx="9" class="panel"/><text x="461" y="165" class="sub">FILTER ΔP</text><text id="dpLabel" x="461" y="190" class="metric">0.48 bar</text><text x="461" y="202" class="sub">DPIT-101</text>
+  </g>
+  <g aria-label="media labels"><text x="154" y="179" class="sub">ANTHRACITE</text><path d="M220 175H255" class="fine"/><text x="176" y="219" class="sub">SAND</text><path d="M220 215H255" class="fine"/><text x="167" y="256" class="sub">GRAVEL</text><path d="M220 252H255" class="fine"/></g>
+  <g class="warning-mark" transform="translate(409 77)" aria-label="high differential pressure warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(410 75)" aria-label="filter valve fault"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M112 101l32 32M144 101l-32 32" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+  <g aria-label="operating metrics"><text x="54" y="345" class="sub">FLOW 24.8 m³/h</text><text x="244" y="345" class="sub">RUN 09:42 h</text><text x="420" y="345" class="sub">TURBIDITY 0.8 NTU</text></g>
+</svg>

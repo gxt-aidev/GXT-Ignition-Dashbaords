@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="rasTitle rasDesc" data-state="on" data-theme="light">
+  <title id="rasTitle">RAS-101 non-clog return-activated-sludge pump</title>
+  <desc id="rasDesc">Dry-installed end-suction non-clog centrifugal sludge pump with large volute, cutaway open-vane impeller on a fixed shaft, aligned flexible coupling, electric motor, suction and tangential discharge piping.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--casing:#c6d8e4;--slurry:#7f7058;--slurry-flow:#9b7c53;--pipe:#356f88;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--casing:#31536a;--slurry:#9a876b;--slurry-flow:#d0aa70;--pipe:#61a9c7}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.steel{fill:var(--steel);stroke:var(--ink);stroke-width:2.5}.steel-hi{fill:var(--steel-hi);stroke:var(--ink);stroke-width:2.5}.state-fill{fill:var(--state)}.state-stroke{stroke:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .impeller{animation:impellerSpin 1.8s linear infinite;transform-origin:0 0}.coupling{animation:couplingSpin 1.2s linear infinite;transform-origin:0 0}.slurry-line{fill:none;stroke:var(--slurry-flow);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 10;animation:slurryRun 1s linear infinite}.vibration{animation:vibrationPulse .7s ease-in-out infinite}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}[data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .slurry-line,[data-state="error"] .slurry-line{opacity:.2}[data-state="warning"] .impeller{animation-duration:3.4s}[data-state="warning"] .coupling{animation-duration:2.5s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes impellerSpin{to{transform:rotate(360deg)}}@keyframes couplingSpin{to{transform:rotate(360deg)}}@keyframes slurryRun{to{stroke-dashoffset:-34}}@keyframes vibrationPulse{50%{opacity:.4}}
+    @media(prefers-reduced-motion:reduce){.motion,.slurry-line{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="pumpCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-hi)"/><stop offset="1" stop-color="var(--casing)"/></linearGradient>
+    <filter id="rasShadow" x="-25%" y="-30%" width="150%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+    <clipPath id="voluteWindow"><circle cx="251" cy="209" r="62"/></clipPath>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">RAS-101</text><text x="34" y="54" class="sub">NON-CLOG RETURN-SLUDGE PUMP</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="31" y="20" class="status-text state-label state-label-on">RUNNING</text><text x="31" y="20" class="status-text state-label state-label-off">STOPPED</text><text x="22" y="20" class="status-text state-label state-label-warning">HIGH VIB.</text><text x="25" y="20" class="status-text state-label state-label-error">PUMP TRIP</text></g></g>
+  <g aria-label="pump base" filter="url(#rasShadow)"><path d="M121 288H556V310H121Z" fill="var(--casing)" stroke="var(--ink)" stroke-width="3"/><path d="M148 310v19M524 310v19" class="outline"/><path d="M134 329H163M510 329H539" class="outline"/></g>
+  <g aria-label="sludge suction and discharge piping">
+    <path d="M20 209H190" fill="none" stroke="var(--pipe)" stroke-width="17"/><path d="M24 209H184" class="slurry-line motion"/><path d="M48 201l13 8-13 8M123 201l13 8-13 8" fill="none" stroke="var(--slurry-flow)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M267 147V94H535" fill="none" stroke="var(--pipe)" stroke-width="17" stroke-linejoin="round"/><path d="M267 143V99H529" class="slurry-line motion"/><path d="M333 91l13 8-13 8M472 91l13 8-13 8" fill="none" stroke="var(--slurry-flow)" stroke-width="3" stroke-linecap="round"/>
+    <text x="21" y="186" class="sub">FROM CLR-101</text><text x="392" y="79" class="sub">RETURN TO AER-101</text>
+  </g>
+  <g aria-label="non-clog pump volute" filter="url(#rasShadow)">
+    <path d="M252 133C197 133 167 170 177 220C188 273 249 292 291 259C323 234 326 189 301 161L301 121H365V164H315C326 198 319 244 284 269C233 306 160 277 150 217C141 158 184 119 252 119Z" fill="url(#pumpCase)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="251" cy="209" r="62" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    <g clip-path="url(#voluteWindow)"><circle cx="251" cy="209" r="56" fill="var(--slurry)" opacity=".18"/><g transform="translate(251 209)"><g class="impeller motion">
+      <circle r="13" class="steel-hi"/><path d="M3-8C8-38 34-43 49-27C29-24 19-14 16 5Z" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/><path d="M3-8C8-38 34-43 49-27C29-24 19-14 16 5Z" transform="rotate(72)" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/><path d="M3-8C8-38 34-43 49-27C29-24 19-14 16 5Z" transform="rotate(144)" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/><path d="M3-8C8-38 34-43 49-27C29-24 19-14 16 5Z" transform="rotate(216)" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/><path d="M3-8C8-38 34-43 49-27C29-24 19-14 16 5Z" transform="rotate(288)" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/>
+    </g></g></g>
+    <circle cx="251" cy="209" r="68" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="5 11"/>
+    <text x="190" y="281" class="sub">OPEN-VANE IMPELLER</text>
+  </g>
+  <g aria-label="shaft coupling and motor">
+    <path d="M313 209H408" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+    <rect x="320" y="187" width="73" height="44" rx="9" fill="var(--casing)" stroke="var(--ink)" stroke-width="2.5"/>
+    <g transform="translate(357 209)"><g class="coupling motion"><circle r="11" class="steel-hi"/><path d="M0-8V8M-8 0H8" fill="none" stroke="var(--state)" stroke-width="3"/></g></g>
+    <path d="M394 169H511L542 187V232L511 250H394Z" fill="url(#pumpCase)" stroke="var(--ink)" stroke-width="3"/>
+    <path d="M411 178V241M428 174V245M445 174V245M462 174V245M479 174V245M496 178V241" class="fine"/>
+    <circle cx="531" cy="209" r="9" class="steel-hi"/><circle cx="531" cy="209" r="3" class="state-fill"/>
+    <path d="M417 250v38M514 250v38" class="outline"/><text x="438" y="268" class="sub">15 kW MOTOR</text>
+  </g>
+  <g transform="translate(59 81)" aria-label="pump telemetry"><rect width="145" height="53" rx="8" class="panel"/><text x="12" y="19" class="sub">RETURN FLOW</text><text id="flowLabel" x="12" y="42" class="metric">86.4 m³/h</text></g>
+  <g transform="translate(211 81)" aria-label="pump telemetry"><rect width="120" height="53" rx="8" class="panel"/><text x="12" y="19" class="sub">VIBRATION</text><text id="vibrationLabel" x="12" y="42" class="metric">2.1 mm/s</text></g>
+  <g class="warning-mark vibration" transform="translate(364 151)" aria-label="high vibration warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(153 150)" aria-label="pump blockage and trip"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M202 181l41 40M243 181l-41 40" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+  <g aria-label="pump operating metrics"><text x="151" y="348" class="sub">SPEED 82%</text><text x="284" y="348" class="sub">CURRENT 28.6 A</text><text x="451" y="348" class="sub">HEAD 7.8 m</text></g>
+</svg>

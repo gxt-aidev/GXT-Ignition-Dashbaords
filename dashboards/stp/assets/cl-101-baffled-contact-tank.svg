@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="clTitle clDesc" data-state="on" data-theme="light">
+  <title id="clTitle">CL-101 baffled chlorine contact tank</title>
+  <desc id="clDesc">Top-view chlorine contact tank with alternating fixed baffles, continuous serpentine hydraulic path, inlet dosing point, outlet residual analyzer, contact-time telemetry and operating states.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--water:#b9e5f3;--water-deep:#3da5cb;--treated:#4bbfa0;--pipe:#237ca7;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--water:#164e68;--water-deep:#42b5da;--treated:#51d0ac;--pipe:#61c6ea}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.state-fill{fill:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .contact-flow{fill:none;stroke:var(--water-deep);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 13;animation:contactRun 1.4s linear infinite}.tracer{fill:var(--treated);animation:tracerPulse 1.6s ease-in-out infinite}.tracer:nth-child(2n){animation-delay:-.55s}.tracer:nth-child(3n){animation-delay:-1.1s}.surface{fill:none;stroke:var(--water-deep);stroke-width:2.5;stroke-dasharray:14 8;animation:surfaceRun 2.3s linear infinite}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}[data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .contact-flow{opacity:.25}[data-state="error"] .contact-flow{opacity:.18}[data-state="warning"] .contact-flow{stroke:var(--warning);animation-duration:2.2s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes contactRun{to{stroke-dashoffset:-44}}@keyframes surfaceRun{to{stroke-dashoffset:-44}}@keyframes tracerPulse{50%{opacity:.25;transform:scale(.65)}}
+    @media(prefers-reduced-motion:reduce){.motion,.contact-flow,.surface{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="contactWater" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--treated)" stop-opacity=".64"/></linearGradient>
+    <filter id="contactShadow" x="-20%" y="-25%" width="140%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+    <clipPath id="contactTankClip"><rect x="58" y="105" width="484" height="194" rx="3"/></clipPath>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">CL-101</text><text x="34" y="54" class="sub">BAFFLED CHLORINE CONTACT TANK</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="28" y="20" class="status-text state-label state-label-on">CONTACTING</text><text x="31" y="20" class="status-text state-label state-label-off">ISOLATED</text><text x="24" y="20" class="status-text state-label state-label-warning">LOW RESID.</text><text x="24" y="20" class="status-text state-label state-label-error">ANALYZER</text></g></g>
+  <g aria-label="contact tank" filter="url(#contactShadow)"><rect x="47" y="94" width="506" height="216" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/><rect x="58" y="105" width="484" height="194" fill="url(#contactWater)"/><path d="M58 118H542" class="surface motion"/></g>
+  <g clip-path="url(#contactTankClip)" aria-label="fixed baffles and serpentine flow">
+    <path d="M151 105V247M251 157V299M351 105V247M451 157V299" stroke="var(--ink)" stroke-width="12"/>
+    <path d="M151 105V247M251 157V299M351 105V247M451 157V299" stroke="var(--steel-hi)" stroke-width="5"/>
+    <path d="M58 130H130V270H230V130H330V270H430V130H542" class="contact-flow motion"/>
+    <g class="motion" aria-label="chlorine tracer points"><circle class="tracer" cx="92" cy="130" r="4"/><circle class="tracer" cx="130" cy="215" r="3"/><circle class="tracer" cx="188" cy="270" r="4"/><circle class="tracer" cx="230" cy="198" r="3"/><circle class="tracer" cx="286" cy="130" r="4"/><circle class="tracer" cx="330" cy="212" r="3"/><circle class="tracer" cx="388" cy="270" r="4"/><circle class="tracer" cx="430" cy="198" r="3"/><circle class="tracer" cx="502" cy="130" r="4"/></g>
+  </g>
+  <g aria-label="inlet dosing point"><path d="M20 130H58" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M24 130H54" class="contact-flow motion"/><path d="M77 78V130L67 118M77 130L87 118" fill="none" stroke="var(--state)" stroke-width="4" stroke-linejoin="round"/><circle cx="77" cy="83" r="5" class="state-fill"/><text x="57" y="70" class="sub">NaOCl INJECTION</text></g>
+  <g aria-label="treated outlet"><path d="M542 130H580" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M546 130H576" class="contact-flow motion"/><path d="M556 123l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3"/><text x="468" y="113" class="sub">TREATED OUTLET</text></g>
+  <g transform="translate(72 318)" aria-label="contact time"><rect width="139" height="37" rx="8" class="panel"/><text x="11" y="15" class="sub">CONTACT TIME</text><text id="ctLabel" x="96" y="26" class="metric" text-anchor="end">28 min</text></g>
+  <g transform="translate(225 318)" aria-label="chlorine residual"><rect width="166" height="37" rx="8" class="panel"/><text x="11" y="15" class="sub">FREE RESIDUAL</text><text id="residualLabel" x="154" y="27" class="metric" text-anchor="end">0.72 mg/L</text></g>
+  <g aria-label="residual analyzer">
+    <path d="M514 130V78H475" class="fine"/><rect x="391" y="59" width="88" height="42" rx="7" class="panel"/><text x="403" y="75" class="sub">RESIDUAL</text><text x="403" y="93" class="metric">AIT-101</text><circle cx="470" cy="80" r="5" class="state-fill"/>
+  </g>
+  <g class="warning-mark" transform="translate(395 108)" aria-label="low chlorine residual warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(484 58)" aria-label="residual analyzer fault"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M398 65l74 30M472 65l-74 30" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+  <g aria-label="tank metrics"><text x="421" y="343" class="sub">BAFFLING FACTOR 0.62</text></g>
+</svg>

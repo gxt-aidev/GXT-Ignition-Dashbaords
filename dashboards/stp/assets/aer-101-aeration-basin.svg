@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="aerTitle aerDesc" data-state="on" data-theme="light">
+  <title id="aerTitle">AER-101 fine-bubble aeration basin</title>
+  <desc id="aerDesc">Activated-sludge aeration basin with fixed floor diffuser grids, air manifold, rising fine bubbles, inlet and outlet flow, dissolved oxygen instrumentation, and on, off, warning and error states.</desc>
+  <style>
+    svg {
+      --ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;
+      --water:#b9e5f3;--water-deep:#3da5cb;--sludge:#8c7053;--pipe:#237ca7;
+      --on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);
+      color:var(--ink);background:transparent;
+    }
+    svg[data-theme="dark"] {--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--water:#164e68;--water-deep:#42b5da;--pipe:#61c6ea;--sludge:#9b8267}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.state-fill{fill:var(--state)}.state-stroke{stroke:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .surface{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:15 8;animation:surfaceRun 2.2s linear infinite}.flow{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 10;animation:flowRun 1.2s linear infinite}
+    .airflow{fill:none;stroke:var(--state);stroke-width:3;stroke-linecap:round;stroke-dasharray:4 8;animation:airRun .9s linear infinite}.bubble{fill:none;stroke:var(--water-deep);stroke-width:2;animation:bubbleRise 3s ease-in infinite}.bubble-b{animation-delay:-1s}.bubble-c{animation-delay:-2s}.bubble-d{animation-delay:-.45s}.bubble-e{animation-delay:-1.55s}.bubble-f{animation-delay:-2.5s}
+    .water-particle{fill:var(--sludge);opacity:.68;animation:particleLift 4s ease-in-out infinite alternate}.water-particle:nth-child(2n){animation-delay:-1.3s}.water-particle:nth-child(3n){animation-delay:-2.6s}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}
+    [data-state="off"] .air-motion,[data-state="error"] .air-motion{animation-play-state:paused;opacity:0}[data-state="off"] .flow,[data-state="error"] .flow{animation-play-state:paused;opacity:.25}
+    [data-state="warning"] .bubble{animation-duration:5.2s}[data-state="warning"] .secondary-bubbles{opacity:.2}[data-state="warning"] .airflow{animation-duration:1.8s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes bubbleRise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}78%{opacity:.65}100%{transform:translateY(-116px);opacity:0}}@keyframes airRun{to{stroke-dashoffset:-24}}@keyframes flowRun{to{stroke-dashoffset:-34}}@keyframes surfaceRun{to{stroke-dashoffset:-46}}@keyframes particleLift{to{transform:translate(5px,-7px)}}
+    @media(prefers-reduced-motion:reduce){.air-motion,.flow,.surface,.water-particle{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="aerWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water-deep)" stop-opacity=".52"/></linearGradient>
+    <clipPath id="aerClip"><path d="M71 127H529V300H71Z"/></clipPath>
+    <filter id="aerShadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".14"/></filter>
+  </defs>
+  <g aria-label="equipment identification">
+    <text x="34" y="35" class="label">AER-101</text><text x="34" y="54" class="sub">FINE-BUBBLE AERATION BASIN</text>
+    <g transform="translate(456 23)"><rect width="110" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="31" y="20" class="status-text state-label state-label-on">AERATING</text><text x="31" y="20" class="status-text state-label state-label-off">IDLE</text><text x="27" y="20" class="status-text state-label state-label-warning">LOW AIR</text><text x="27" y="20" class="status-text state-label state-label-error">AIR LOSS</text></g>
+  </g>
+  <g aria-label="aeration basin" filter="url(#aerShadow)">
+    <path d="M59 111V309H541V111" fill="var(--panel)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M71 143H529V299H71Z" fill="url(#aerWater)"/><path d="M71 143H529" class="surface air-motion"/><path d="M59 309H541" class="outline"/>
+  </g>
+  <g aria-label="process inlet and outlet">
+    <path d="M20 164H72V184" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/><path d="M528 171V191H580" fill="none" stroke="var(--pipe)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M24 164H67V180" class="flow"/><path d="M532 176V187H576" class="flow"/><path d="M42 157l12 7-12 7M557 180l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="21" y="146" class="sub">MIXED LIQUOR</text><text x="505" y="216" class="sub">TO CLR-101</text>
+  </g>
+  <g clip-path="url(#aerClip)" aria-label="fixed diffuser grid and aeration">
+    <g aria-label="air manifold">
+      <path d="M86 283H498" fill="none" stroke="var(--state)" stroke-width="8" stroke-linecap="round"/><path d="M104 283V259M260 283V259M416 283V259" fill="none" stroke="var(--state)" stroke-width="6"/>
+      <path d="M88 283H496" class="airflow air-motion"/>
+    </g>
+    <g aria-label="fine bubble diffusers">
+      <g transform="translate(106 253)"><rect x="0" y="0" width="92" height="14" rx="7" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/><path d="M9 7H83" stroke="var(--state)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/></g>
+      <g transform="translate(254 253)"><rect x="0" y="0" width="92" height="14" rx="7" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/><path d="M9 7H83" stroke="var(--state)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/></g>
+      <g transform="translate(402 253)"><rect x="0" y="0" width="92" height="14" rx="7" fill="var(--steel)" stroke="var(--ink)" stroke-width="2"/><path d="M9 7H83" stroke="var(--state)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/></g>
+    </g>
+    <g aria-label="rising fine bubbles">
+      <g transform="translate(128 246)"><g class="bubble bubble-a air-motion"><circle cy="0" r="4"/><circle cx="14" cy="13" r="3"/><circle cx="-9" cy="25" r="2.5"/></g></g>
+      <g transform="translate(163 245)"><g class="bubble bubble-b air-motion"><circle cy="0" r="3"/><circle cx="-11" cy="15" r="4"/><circle cx="8" cy="29" r="2.5"/></g></g>
+      <g transform="translate(188 247)"><g class="bubble bubble-c air-motion secondary-bubbles"><circle cy="0" r="2.5"/><circle cx="-9" cy="18" r="3"/><circle cx="7" cy="33" r="4"/></g></g>
+      <g transform="translate(279 246)"><g class="bubble bubble-d air-motion"><circle cy="0" r="3"/><circle cx="13" cy="14" r="4"/><circle cx="-8" cy="31" r="2.5"/></g></g>
+      <g transform="translate(318 244)"><g class="bubble bubble-e air-motion"><circle cy="0" r="4"/><circle cx="-11" cy="17" r="3"/><circle cx="8" cy="34" r="2.5"/></g></g>
+      <g transform="translate(339 247)"><g class="bubble bubble-f air-motion secondary-bubbles"><circle cy="0" r="2.5"/><circle cx="9" cy="20" r="3.5"/><circle cx="-7" cy="35" r="3"/></g></g>
+      <g transform="translate(425 246)"><g class="bubble bubble-b air-motion"><circle cy="0" r="3"/><circle cx="14" cy="13" r="4"/><circle cx="-8" cy="30" r="2.5"/></g></g>
+      <g transform="translate(463 244)"><g class="bubble bubble-c air-motion"><circle cy="0" r="4"/><circle cx="-12" cy="17" r="3"/><circle cx="7" cy="34" r="2.5"/></g></g>
+    </g>
+    <g aria-label="suspended activated sludge" fill="var(--sludge)">
+      <circle class="water-particle" cx="104" cy="207" r="2.5"/><circle class="water-particle" cx="147" cy="184" r="2"/><circle class="water-particle" cx="211" cy="229" r="3"/><circle class="water-particle" cx="238" cy="174" r="2"/><circle class="water-particle" cx="299" cy="214" r="2.5"/><circle class="water-particle" cx="357" cy="177" r="2"/><circle class="water-particle" cx="389" cy="229" r="3"/><circle class="water-particle" cx="452" cy="193" r="2.5"/><circle class="water-particle" cx="490" cy="235" r="2"/>
+    </g>
+  </g>
+  <g aria-label="air supply connection"><path d="M22 283H86" fill="none" stroke="var(--state)" stroke-width="9"/><path d="M25 283H82" class="airflow air-motion"/><path d="M38 276l12 7-12 7" fill="none" stroke="var(--state)" stroke-width="3" stroke-linecap="round"/><text x="20" y="306" class="sub">FROM BLW-101</text></g>
+  <g transform="translate(85 72)" aria-label="process measurements"><rect width="148" height="44" rx="8" class="panel"/><text x="12" y="17" class="sub">DISSOLVED OXYGEN</text><text id="doLabel" x="12" y="37" class="metric">2.2 mg/L</text></g>
+  <g transform="translate(245 72)" aria-label="airflow measurement"><rect width="139" height="44" rx="8" class="panel"/><text x="12" y="17" class="sub">AIRFLOW</text><text id="airflowLabel" x="12" y="37" class="metric">680 Nm³/h</text></g>
+  <g class="warning-mark" transform="translate(401 79)" aria-label="low airflow warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(402 77)" aria-label="air supply failure"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M45 283H78" stroke="var(--error)" stroke-width="5"/>
+  <g aria-label="basin operating metrics"><text x="88" y="337" class="sub">MLSS 3,240 mg/L</text><text x="246" y="337" class="sub">SRT 12.6 d</text><text x="394" y="337" class="sub">LEVEL 72%</text></g>
+</svg>

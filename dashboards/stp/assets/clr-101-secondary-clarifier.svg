@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="clrTitle clrDesc" data-state="on" data-theme="light">
+  <title id="clrTitle">CLR-101 secondary clarifier</title>
+  <desc id="clrDesc">Top-view circular secondary clarifier with central feed well, peripheral effluent launder, rotating bridge and sludge-rake arms on a fixed centre pivot, scum skimmer and operating states.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--water:#b9e5f3;--water-deep:#3da5cb;--sludge:#8c7053;--pipe:#237ca7;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--water:#164e68;--water-deep:#42b5da;--sludge:#9b8267;--pipe:#61c6ea}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.state-fill{fill:var(--state)}.state-stroke{stroke:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .bridge-motion{animation:bridgeTurn 18s linear infinite;transform-origin:0 0}.surface-flow{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 10;animation:flowRun 1.3s linear infinite}.launder-flow{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:3 8;animation:launderRun 3s linear infinite}.sludge-pulse{animation:blanketPulse 4s ease-in-out infinite;transform-origin:300px 195px}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}[data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .surface-flow,[data-state="error"] .surface-flow{animation-play-state:paused;opacity:.25}[data-state="warning"] .bridge-motion{animation-duration:30s}[data-state="warning"] .sludge-pulse{animation-duration:1.8s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes bridgeTurn{to{transform:rotate(360deg)}}@keyframes flowRun{to{stroke-dashoffset:-34}}@keyframes launderRun{to{stroke-dashoffset:-44}}@keyframes blanketPulse{50%{opacity:.72;transform:scale(1.035)}}
+    @media(prefers-reduced-motion:reduce){.motion,.surface-flow,.launder-flow{animation:none!important}}
+  </style>
+  <defs>
+    <radialGradient id="clarifierWater" cx="50%" cy="44%" r="62%"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water-deep)" stop-opacity=".64"/></radialGradient>
+    <filter id="clrShadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+    <clipPath id="tankCircle"><circle cx="300" cy="195" r="113"/></clipPath>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">CLR-101</text><text x="34" y="54" class="sub">SECONDARY CLARIFIER</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="31" y="20" class="status-text state-label state-label-on">SETTLING</text><text x="31" y="20" class="status-text state-label state-label-off">IDLE</text><text x="24" y="20" class="status-text state-label state-label-warning">HIGH SLUDGE</text><text x="25" y="20" class="status-text state-label state-label-error">DRIVE TRIP</text></g></g>
+  <g aria-label="clarifier tank and launder" filter="url(#clrShadow)">
+    <circle cx="300" cy="195" r="124" fill="var(--panel)" stroke="var(--ink)" stroke-width="4"/>
+    <circle cx="300" cy="195" r="113" fill="url(#clarifierWater)" stroke="var(--line)" stroke-width="2"/>
+    <circle cx="300" cy="195" r="101" fill="none" stroke="var(--steel-hi)" stroke-width="12"/>
+    <circle cx="300" cy="195" r="101" class="launder-flow motion"/>
+    <circle cx="300" cy="195" r="91" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 8"/>
+  </g>
+  <g clip-path="url(#tankCircle)" aria-label="sludge blanket and process flow">
+    <circle id="sludgeBlanket" class="sludge-pulse motion" cx="300" cy="195" r="76" fill="var(--sludge)" opacity=".24"/>
+    <path d="M195 195H260" class="surface-flow"/><path d="M340 195H405M300 155V105M300 235V284" class="surface-flow"/>
+    <g fill="var(--sludge)" opacity=".66"><circle cx="238" cy="164" r="2.5"/><circle cx="259" cy="224" r="2"/><circle cx="285" cy="147" r="2.5"/><circle cx="322" cy="242" r="3"/><circle cx="348" cy="168" r="2"/><circle cx="371" cy="220" r="2.5"/></g>
+  </g>
+  <g aria-label="centre feed and sludge withdrawal">
+    <path d="M21 195H267" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M24 195H258" class="surface-flow"/><path d="M49 188l12 7-12 7M178 188l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M300 225V319H434" fill="none" stroke="var(--sludge)" stroke-width="9" stroke-linejoin="round"/><path d="M318 319H430" fill="none" stroke="var(--state)" stroke-width="3" stroke-dasharray="5 8"/>
+    <text x="22" y="179" class="sub">FROM AER-101</text><text x="350" y="337" class="sub">RAS / WAS</text>
+  </g>
+  <g transform="translate(300 195)" aria-label="rotating bridge and scraper assembly">
+    <g class="bridge-motion motion">
+      <path d="M-116-7H116V7H-116Z" fill="var(--steel)" stroke="var(--ink)" stroke-width="2.5"/>
+      <path d="M-101 0H101" stroke="var(--steel-hi)" stroke-width="3" stroke-dasharray="11 7"/>
+      <path d="M-18 14L-83 70M18 14L83 70" fill="none" stroke="var(--state)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-35 33l-19-3M-50 47l-21-4M35 33l19-3M50 47l21-4" stroke="var(--state)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M87-8V-30l18-9" fill="none" stroke="var(--state)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M102-43l13 6-10 9z" fill="var(--state)"/>
+      <rect x="99" y="-12" width="18" height="24" rx="4" fill="var(--steel-hi)" stroke="var(--ink)" stroke-width="2"/>
+    </g>
+    <circle r="25" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle r="13" fill="var(--state)" stroke="var(--ink)" stroke-width="2"/><circle r="4" fill="#fff"/>
+  </g>
+  <g aria-label="effluent outlet"><path d="M413 136H546V108H579" fill="none" stroke="var(--pipe)" stroke-width="9" stroke-linejoin="round"/><path d="M421 136H540V112H575" class="surface-flow"/><path d="M548 105l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3"/><text x="458" y="96" class="sub">CLARIFIED EFFLUENT</text></g>
+  <g transform="translate(65 75)" aria-label="clarifier telemetry"><rect width="146" height="52" rx="8" class="panel"/><text x="12" y="19" class="sub">SLUDGE BLANKET</text><text id="blanketLabel" x="12" y="42" class="metric">0.82 m</text></g>
+  <g transform="translate(389 272)" aria-label="clarifier telemetry"><rect width="145" height="49" rx="8" class="panel"/><text x="12" y="18" class="sub">EFFLUENT TURBIDITY</text><text id="turbidityLabel" x="12" y="40" class="metric">4.1 NTU</text></g>
+  <g class="warning-mark" transform="translate(219 77)" aria-label="high sludge blanket warning"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+  <g class="error-mark" transform="translate(220 75)" aria-label="bridge drive trip"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M284 178l32 34M316 178l-32 34" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>
+  <g aria-label="operating metrics"><text x="68" y="348" class="sub">SURFACE LOADING 22.4 m³/m²·d</text><text x="448" y="348" class="sub">DRIVE 64%</text></g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="twtTitle twtDesc" data-state="on" data-theme="light">
+  <title id="twtTitle">TWT-101 treated-water storage tank</title>
+  <desc id="twtDesc">Vertical treated-water storage tank with adjustable liquid geometry, inlet and outlet flow, overflow, roof vent, access ladder, external level transmitter and normal, isolated, high-level and instrument-fault states.</desc>
+  <style>
+    svg{--ink:#0b2038;--muted:#64748b;--line:#9fb5c8;--panel:#f8fbfd;--steel:#dbe7ee;--steel-hi:#fff;--water:#b9e5f3;--water-deep:#3da5cb;--pipe:#237ca7;--on:#0d9b68;--off:#6b7f92;--warning:#d18a00;--error:#d43c47;--state:var(--on);color:var(--ink);background:transparent}
+    svg[data-theme="dark"]{--ink:#e8f2fa;--muted:#9fb2c3;--line:#537087;--panel:#14283a;--steel:#274257;--steel-hi:#3b5a70;--water:#164e68;--water-deep:#42b5da;--pipe:#61c6ea}
+    svg[data-state="off"]{--state:var(--off)}svg[data-state="warning"]{--state:var(--warning)}svg[data-state="error"]{--state:var(--error)}
+    .outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fine{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.panel{fill:var(--panel);stroke:var(--line);stroke-width:2}.state-fill{fill:var(--state)}
+    .label{font:700 16px Arial,sans-serif;fill:var(--ink);letter-spacing:.05em}.sub{font:600 11px Arial,sans-serif;fill:var(--muted);letter-spacing:.12em}.metric{font:800 17px Arial,sans-serif;fill:var(--ink)}.status-text{font:800 11px Arial,sans-serif;fill:#fff;letter-spacing:.07em}
+    .water-flow{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:7 10;animation:waterRun 1.2s linear infinite}.surface{fill:none;stroke:var(--water-deep);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 8;animation:surfaceRun 2.2s linear infinite}.level-pulse{animation:levelPulse 2.4s ease-in-out infinite}
+    .warning-mark,.error-mark{display:none}[data-state="warning"] .warning-mark{display:block}[data-state="error"] .error-mark{display:block}[data-state="off"] .motion,[data-state="error"] .motion{animation-play-state:paused}[data-state="off"] .water-flow,[data-state="error"] .water-flow{opacity:.25}[data-state="warning"] .level-pulse{animation-duration:1s}
+    .state-label{display:none}[data-state="on"] .state-label-on,[data-state="off"] .state-label-off,[data-state="warning"] .state-label-warning,[data-state="error"] .state-label-error{display:inline}
+    @keyframes waterRun{to{stroke-dashoffset:-34}}@keyframes surfaceRun{to{stroke-dashoffset:-44}}@keyframes levelPulse{50%{opacity:.45}}
+    @media(prefers-reduced-motion:reduce){.motion,.water-flow,.surface{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="storageShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--steel-hi)" stop-opacity=".96"/><stop offset="1" stop-color="var(--steel)" stop-opacity=".62"/></linearGradient>
+    <linearGradient id="storageWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--water)"/><stop offset="1" stop-color="var(--water-deep)" stop-opacity=".68"/></linearGradient>
+    <clipPath id="storageClip"><path d="M180 98Q300 43 420 98V287Q300 334 180 287Z"/></clipPath>
+    <filter id="storageShadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0b2038" flood-opacity=".15"/></filter>
+  </defs>
+  <g aria-label="equipment identification"><text x="34" y="35" class="label">TWT-101</text><text x="34" y="54" class="sub">TREATED-WATER STORAGE TANK</text><g transform="translate(448 23)"><rect width="118" height="32" rx="16" class="state-fill"/><circle cx="17" cy="16" r="5" fill="#fff"/><text x="25" y="20" class="status-text state-label state-label-on">IN SERVICE</text><text x="31" y="20" class="status-text state-label state-label-off">ISOLATED</text><text x="24" y="20" class="status-text state-label state-label-warning">HIGH LEVEL</text><text x="24" y="20" class="status-text state-label state-label-error">LEVEL FAULT</text></g></g>
+  <g aria-label="storage tank" filter="url(#storageShadow)">
+    <path d="M180 98Q300 43 420 98V287Q300 334 180 287Z" fill="url(#storageShell)" stroke="var(--ink)" stroke-width="4"/>
+    <g clip-path="url(#storageClip)"><rect id="tankLiquid" x="180" y="151" width="240" height="165" fill="url(#storageWater)"/><path id="tankSurface" d="M184 151H416" class="surface motion"/></g>
+    <path d="M180 121H420M180 287H420" class="fine"/><path d="M300 61V46" class="outline"/><path d="M283 45H317M288 36H312" class="outline"/><text x="269" y="112" class="label">TREATED WATER</text>
+  </g>
+  <g aria-label="tank process connections">
+    <path d="M21 129H181" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M24 129H174" class="water-flow motion"/><path d="M60 122l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3"/><text x="23" y="111" class="sub">FROM CL-101</text>
+    <path d="M419 271H579" fill="none" stroke="var(--pipe)" stroke-width="10"/><path d="M426 271H575" class="water-flow motion"/><path d="M545 264l12 7-12 7" fill="none" stroke="var(--water-deep)" stroke-width="3"/><text x="446" y="296" class="sub">DISTRIBUTION OUTLET</text>
+    <path d="M420 112H514V155H577" fill="none" stroke="var(--pipe)" stroke-width="8" stroke-linejoin="round"/><path d="M426 112H509V150H573" class="water-flow motion"/><text x="480" y="99" class="sub">OVERFLOW</text>
+  </g>
+  <g aria-label="access ladder and platform">
+    <path d="M429 96V302M458 96V302" class="outline"/><path d="M429 112H458M429 133H458M429 154H458M429 175H458M429 196H458M429 217H458M429 238H458M429 259H458M429 280H458" class="fine"/>
+    <path d="M414 93H472" stroke="var(--ink)" stroke-width="5"/><path d="M471 93V116" class="outline"/>
+  </g>
+  <g aria-label="level transmitter">
+    <path d="M160 104V287" class="fine"/><path d="M153 151H167M153 188H167M153 225H167M153 262H167" class="fine"/>
+    <rect x="85" y="171" width="61" height="51" rx="8" class="panel"/><text x="98" y="190" class="sub">LEVEL</text><text x="98" y="211" class="metric">LIT-101</text><path d="M146 196H160" class="fine"/><circle cx="139" cy="196" r="5" class="state-fill"/>
+  </g>
+  <g transform="translate(55 245)" aria-label="dynamic tank level"><rect width="105" height="63" rx="9" class="panel"/><text x="12" y="20" class="sub">VOLUME</text><text id="levelLabel" x="12" y="44" class="metric">76%</text><text x="62" y="44" class="sub">684 m³</text></g>
+  <g class="warning-mark level-pulse" aria-label="high tank level"><path d="M184 118H416" stroke="var(--warning)" stroke-width="5" stroke-dasharray="10 7"/><g transform="translate(117 86)"><path d="M0 24L14 0l14 24z" fill="var(--warning)"/><path d="M14 7v9M14 20v1" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></g>
+  <g class="error-mark" transform="translate(116 145)" aria-label="level transmitter fault"><circle cx="14" cy="14" r="14" fill="var(--error)"/><path d="M8 8l12 12M20 8L8 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><path class="error-mark" d="M94 177l44 38M138 177l-44 38" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+  <g aria-label="tank metrics"><text x="196" y="347" class="sub">CAPACITY 900 m³</text><text x="359" y="347" class="sub">AGE 3.4 h</text><text x="473" y="347" class="sub">0.68 mg/L</text></g>
+</svg>
